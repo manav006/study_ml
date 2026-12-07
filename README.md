@@ -6,7 +6,6 @@ This repository is currently an empty starting point. During the authentication 
 
 ## Authentication review
 
-<badge-placeholder />
 
 ### Findings
 
