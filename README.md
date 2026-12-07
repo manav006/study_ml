@@ -1,53 +1,57 @@
 # study_ml
 
-## Repository status
+## Repository overview
 
-This repository is currently an empty starting point. No application source code, authentication routes, middleware, models, configuration, or existing documentation were present when this README was prepared.
+This repository is currently an empty starting point. During the authentication review on **December 7, 2026**, the repository's default branch (`main`) contained no application files or source code.
 
-Because there is no authentication implementation to inspect, this document does **not** claim that the project uses JWT, sessions, OAuth, cookies, password hashing, or any other specific mechanism.
+## Authentication review
 
-## Authentication documentation
 
-When authentication is added, update this section using the actual implementation.
+### Findings
 
-### Components to document
+No authentication implementation is present to explain. In particular, the repository currently contains no identifiable:
 
-| Component | What to record |
-| --- | --- |
-| Registration | Route, request fields, validation, and account creation behavior |
-| Login | Route, credential verification, and failure responses |
-| Authentication middleware | How incoming requests are authenticated and rejected |
-| Authorization | Role/permission checks and protected resources |
-| User model | Stored identity fields and password-hash handling |
-| Token or session service | Credential issuance, storage, validation, expiry, and revocation |
-| Frontend integration | Login form, credential submission, and where auth state is kept |
+- Registration or login routes.
+- User/account model or credential persistence layer.
+- Password hashing or credential verification functions.
+- Authentication middleware or authorization checks.
+- Access-token, refresh-token, session, or OAuth implementation.
+- Frontend login flow or authenticated API client.
+- Authentication configuration, environment-variable references, or tests.
+
+Therefore, the actual authentication components, request flow, and credential/token handling **cannot be determined from this repository**. This README does not assert that the project uses JWT, cookies, sessions, OAuth, or any particular password-hashing algorithm.
 
 ### Request flow
 
-Document the concrete request path after implementation exists. A typical flow may include:
+There is no application request flow to trace yet. No login endpoint, protected route, middleware chain, or token/session lifecycle could be located.
 
-1. The client submits credentials over HTTPS to a login endpoint.
-2. The server validates the input and verifies the submitted secret against the stored credential representation.
-3. The server establishes an authenticated session or issues a token, depending on the implementation.
-4. The client presents the session cookie or token on subsequent protected requests.
-5. Authentication middleware validates it, and authorization logic checks access to the requested resource.
-6. Expired, invalid, or missing credentials result in an appropriate unauthenticated response.
+When authentication code is added, document the real sequence here, including:
 
-The steps above are a **generic checklist**, not a description of code currently in this repository.
+1. The client-side login action and exact API request.
+2. Server-side input validation and credential lookup.
+3. Password verification and the hashing algorithm used for stored credentials.
+4. How successful authentication establishes a session or issues tokens.
+5. How subsequent requests carry credentials and how middleware validates them.
+6. Authorization checks, expiry, refresh, logout, and revocation behavior.
+7. The response behavior for missing, invalid, or expired credentials.
 
 ### Credentials and tokens
 
-Once implemented, record:
+The current repository does not show whether credentials or tokens are used, stored, transmitted, or rotated. Once implemented, record the following from the actual code and configuration:
 
-- Whether passwords are hashed (never stored in plaintext), and the password-hashing algorithm and parameters.
-- Whether the application uses server-side sessions, access tokens, refresh tokens, or an external identity provider.
-- Where credentials and tokens are transmitted and stored.
-- Token/session expiry, refresh, logout, and revocation behavior.
-- Relevant cookie settings (for example, `HttpOnly`, `Secure`, and `SameSite`) if cookies are used.
-- How secrets and signing keys are supplied through environment variables or a secret manager.
+| Area | Details to document |
+| --- | --- |
+| Passwords | Hashing algorithm and parameters; never store plaintext passwords |
+| Login credentials | Request fields, transport, validation, and error handling |
+| Access tokens | Issuance, signing/verification, claims, expiry, and client storage |
+| Refresh tokens | Rotation, reuse detection, expiry, and revocation, if supported |
+| Sessions/cookies | Session storage and cookie flags such as `HttpOnly`, `Secure`, and `SameSite`, if used |
+| Secrets | Environment variables or secret manager; never commit secret values |
+| Logout | How sessions or tokens are invalidated |
+| Authorization | Roles, permissions, and protected resources |
 
-**Security note:** Never commit real passwords, API keys, signing secrets, private keys, or production tokens.
+**Security:** Do not commit passwords, API keys, signing secrets, private keys, or production tokens.
 
-## Updating this README
+## Updating this documentation
 
-After adding authentication code, replace the scaffold above with file paths, function names, route definitions, and short code excerpts that match the implementation. Include links to relevant source files and tests so the explanation stays verifiable.
+When the project gains authentication code, replace the findings above with a code-backed explanation. Include exact file paths, route names, middleware/functions, relevant configuration keys (not their secret values), and tests. Keep generic recommendations clearly separated from behavior verified in the implementation.
